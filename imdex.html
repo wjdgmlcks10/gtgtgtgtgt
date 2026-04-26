@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENT HEECHAN - SOVA MAIN</title>
+    <style>
+        body {
+            /* 마인크래프트 지상 세계 배경 (하늘색과 잔디) */
+            background: linear-gradient(to bottom, #8cb8ff 0%, #8cb8ff 60%, #5b8f2c 60%, #5b8f2c 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 마크 스타일 구름 */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            width: 120px;
+            height: 40px;
+            top: 15%;
+            left: 20%;
+            box-shadow: 
+                40px -20px 0 rgba(255, 255, 255, 0.8),
+                80px 0 0 rgba(255, 255, 255, 0.8),
+                -30px 10px 0 rgba(255, 255, 255, 0.8);
+            animation: float 20s linear infinite;
+        }
+        .cloud2 {
+            top: 30%; left: 70%; transform: scale(0.8);
+            animation: float 25s linear infinite reverse;
+        }
+
+        /* 픽셀 나무 */
+        body::before {
+            content: "🌳";
+            position: absolute;
+            font-size: 160px;
+            bottom: 10%;
+            left: 12%;
+            filter: drop-shadow(4px 4px 0px #3a5a1a);
+        }
+        body::after {
+            content: "🌳";
+            position: absolute;
+            font-size: 120px;
+            bottom: 15%;
+            right: 18%;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-50px); }
+            50% { transform: translateX(50px); }
+            100% { transform: translateX(-50px); }
+        }
+
+        /* 발로란트 X 소바 스타일 카드 */
+        .valo-card {
+            background: rgba(15, 25, 35, 0.95);
+            /* 소바의 상징색인 사이언(Cyan)과 블루 계열 보더 */
+            border-left: 5px solid #00e5ff; 
+            border-bottom: 2px solid #0055ff;
+            width: 440px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 15px 15px 0px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+
+        .header-box {
+            background-color: #00e5ff;
+            color: #0f1923;
+            padding: 8px 20px;
+            display: inline-block;
+            transform: skewX(-15deg);
+            margin-bottom: 10px;
+        }
+
+        .header-text {
+            transform: skewX(15deg);
+            font-weight: bold;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        .sub-header {
+            color: #00e5ff;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-style: italic;
+            border-bottom: 1px solid #2a3a4a;
+            padding-bottom: 10px;
+        }
+
+        /* 키워드 태그 */
+        .tag-container {
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid #00e5ff;
+            color: #00e5ff;
+            padding: 4px 10px;
+            font-size: 0.85rem;
+            margin-right: 6px;
+            font-weight: bold;
+        }
+
+        /* 스탯 섹션 */
+        .stat-group {
+            margin-bottom: 15px;
+        }
+
+        .label {
+            color: #ece8e1;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* 마인크래프트 하트/게이지 느낌 */
+        .gauge {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+        }
+
+        /* HP 1칸 디버프 */
+        .hp-low { color: #ff4655; animation: blink 1.5s infinite; }
+        /* MP, 사회성 4칸 */
+        .mp-high { color: #00e5ff; text-shadow: 0 0 5px rgba(0,229,255,0.5); } 
+
+        /* 설명글 */
+        .bio {
+            margin-top: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-left: 3px solid #00e5ff;
+            color: #ece8e1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #00e5ff;
+            font-weight: bold;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* 장식용 화살 아이콘 */
+        .arrow-icon {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 2rem;
+            opacity: 0.8;
+            transform: rotate(-45deg);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 마크 지상 배경 구름 -->
+    <div class="cloud"></div>
+    <div class="cloud2 cloud"></div>
+
+    <div class="valo-card">
+        <div class="arrow-icon">🏹</div>
+        
+        <div class="header-box">
+            <div class="header-text">HEECHAN [SOVA]</div>
+        </div>
+        
+        <div class="sub-header">"내가 사냥꾼이다. (I am the hunter.)"</div>
+
+        <div class="tag-container">
+            <span class="tag">#도구장인</span>
+            <span class="tag">#겜돌이</span>
+            <span class="tag">#잠꾸러기_올빼미</span>
+        </div>
+
+        <div class="stat-group">
+            <span class="label">PHYSICAL (신체적 건강)</span>
+            <div class="gauge hp-low">❤ <span style="color:#2a3a4a">🖤🖤🖤🖤</span></div>
+        </div>
+
+        <div class="stat-group">
+            <span class="label">MENTAL (정신적 건강)</span>
+            <div class="gauge mp-high">⬢⬢⬢⬢<span style="color:#2a3a4a">⬡</span></div>
+        </div>
+
+        <div class="stat-group">
+            <span class="label">SOCIAL (관계적 건강)</span>
+            <div class="gauge mp-high">⬢⬢⬢⬢<span style="color:#2a3a4a">⬡</span></div>
+        </div>
+
+        <div class="bio">
+            마인크래프트의 평화로운 지상 세계에서 <strong>잠</strong>을 자며 에너지를 비축하는 겜돌이. 
+            하지만 전투가 시작되면 소바처럼 날카로운 <span class="highlight">도구(올빼미 드론, 정찰 화살)</span>를 활용해 적의 허를 찌릅니다. 
+            운동을 쉬어 피지컬(HP)은 1칸이지만, 완벽한 멘탈과 브리핑(Social)으로 팀을 승리로 이끄는 지능형 플레이어입니다.
+        </div>
+    </div>
+
+</body>
+</html>
